@@ -8,6 +8,9 @@ import re
 from medpy.metric import binary
 import multiprocessing as mp
 
+# np.trapz was renamed np.trapezoid in NumPy 2.0
+trapezoid = getattr(np, 'trapezoid', None) or np.trapz
+
 pd.set_option('display.max_columns', None)
 pd.set_option('max_colwidth', None)
 
@@ -25,8 +28,6 @@ class SimpleITKLoader:
 def fix_filename_format(filename: str) -> str:
     if len(filename) < 4:
         raise Exception()
-    if len(filename) < 4:
-        raise Exception()
     if filename[-4:] != '.mha' and filename[-4] == '.':
         raise Exception()
     if filename[-4:] != '.mha':
@@ -34,7 +35,6 @@ def fix_filename_format(filename: str) -> str:
     return filename
 
 def load_predictions_json(fname: Path):
-    """Load predictions JSON for oral-pharyngeal segmentation evaluation."""
     """Load predictions JSON for oral-pharyngeal segmentation evaluation."""
     with open(fname, "r") as f:
         entries = json.load(f)
@@ -120,10 +120,7 @@ def compute_binary_dice(pred, gt):
     return 2.0 * intersection / union
 
 def compute_binary_hd95(pred, gt):
-    """Compute HD95 for binary masks."""
-    pred = pred.astype(bool)
-    gt = gt.astype(bool)
-    """Compute HD95 for binary masks."""
+    """Compute HD95 for binary masks (in voxels: no spacing is passed to medpy)."""
     pred = pred.astype(bool)
     gt = gt.astype(bool)
 
@@ -136,15 +133,12 @@ def compute_binary_hd95(pred, gt):
 
 def compute_multiclass_dice_and_hd95(pred, gt):
     """Compute multiclass Dice and HD95 metrics."""
-def compute_multiclass_dice_and_hd95(pred, gt):
-    """Compute multiclass Dice and HD95 metrics."""
 
     dice_per_class = {}
     hd_per_class = {}
 
     for label_name, label_id in LABELS.items():
         binary_class_pred = pred == label_id
-        binary_class_label = gt == label_id
         binary_class_label = gt == label_id
         dice = compute_binary_dice(binary_class_pred, binary_class_label)
         hd = compute_binary_hd95(binary_class_pred, binary_class_label)
@@ -155,7 +149,6 @@ def compute_multiclass_dice_and_hd95(pred, gt):
     hd_per_class['average'] = mean(hd_per_class.values())
     return dice_per_class, hd_per_class
 
-class ToothfairyOralPharyngealEvaluation():
 class ToothfairyOralPharyngealEvaluation():
     def __init__(self,):
         predictions_file = Path('/input/predictions.json')
@@ -272,7 +265,7 @@ class ToothfairyOralPharyngealEvaluation():
             for col in numeric_cols:
                 y = group_sorted[col].values
                 x = np.arange(0, len(y))
-                result[f'{col}'] = float(np.trapz(y, x))
+                result[f'{col}'] = float(trapezoid(y, x))
                 result[f'{col.replace("AUC", "Final")}'] = float(y[-1])
             return pd.Series(result)
 
@@ -305,12 +298,20 @@ class ToothfairyOralPharyngealEvaluation():
 
         dice, hd95 = compute_multiclass_dice_and_hd95(pred, gt)
 
-        metrics_dict = {
+        # Per-branch metrics: the official ToothFairy3 Task 2 ranking ranks the left and
+        # right IAC separately (4 metrics x 2 branches + Time, 9 rankings in total).
+        # The averaged Dice_AUC / HD95_AUC columns are the ones shown on the
+        # Grand Challenge leaderboard.
+        metrics_dict = {}
+        for label_name in LABELS:
+            metrics_dict[f'Dice_{label_name}_AUC'] = dice[label_name]
+            metrics_dict[f'HD95_{label_name}_AUC'] = hd95[label_name]
+        metrics_dict.update({
             'Dice_AUC': dice['average'],
             'HD95_AUC': hd95['average'],
             'pred_fname': pred_path,
             'gt_fname': gt_path,
-        }
+        })
 
         return pd.DataFrame([metrics_dict])
 
@@ -323,12 +324,6 @@ class ToothfairyOralPharyngealEvaluation():
             key: float(value) if isinstance(value, (int, float, np.number)) else str(value)
             for key, value in summary.items()
         }
-        summary = summary[valid_keys]
-        return {
-            key: float(value) if isinstance(value, (int, float, np.number)) else str(value)
-            for key, value in summary.items()
-        }
 
 if __name__ == "__main__":
-    ToothfairyOralPharyngealEvaluation().evaluate()
     ToothfairyOralPharyngealEvaluation().evaluate()
