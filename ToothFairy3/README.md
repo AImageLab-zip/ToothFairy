@@ -20,6 +20,7 @@ we aim to bridge the gap between automated solutions and clinical requirements, 
 
 - `Multi-Instance-Segmentation/`: Contains algorithm templates, evaluation scripts, and documentation for Track 1
 - `Interactive-Segmentation/`: Contains algorithm templates, evaluation scripts, and documentation for Track 2
+- `algorithms/`: Code released by the participants, with links to all teams' repositories and the final ranks
 
 ## Getting Started
 

@@ -29,3 +29,6 @@ Toothfairy has been organized by the [University of Modena and Reggio Emilia](ht
 
 For more information, move to the dedicated folder in this repository, visit [Ditto Website](https://ditto.ing.unimore.it/toothfairy), or the challenges' website [ToothFairy](https://toothfairy.grand-challenge.org/)
 
+## License
+
+The code in this repository is released under the [PolyForm Noncommercial License 1.0.0](LICENSE): it can be used, modified and shared for research and other non-commercial purposes, but not for commercial use. Folders that contain their own `LICENSE` file (for example, some participants' algorithms) are distributed under that licence. The datasets are distributed separately under their own licences (see the challenge websites).

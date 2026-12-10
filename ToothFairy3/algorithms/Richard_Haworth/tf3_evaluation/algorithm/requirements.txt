@@ -1,0 +1,8 @@
+evalutils==0.4.2
+SimpleITK==2.3.1
+numpy>=1.21.0
+imageio>=0.0.1
+ultralytics>=0.0.1
+scikit-image>=0.25.0
+scikit-learn>=1.7.0
+tqdm>=0.0.1
