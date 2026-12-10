@@ -1,0 +1,22 @@
+# Exclude system files
+.vscode/*
+__pycache__/*
+*/__pycache__/*
+desktop.ini
+
+tf3_evaluation/algorithm/__pycache__
+tf3_evaluation/algorithm/venv
+
+
+# Exclude YOLO stuff
+runs/*
+yolo11l.pt
+yolo11n.pt
+
+*.pt
+*.pkl
+*.nii.gz
+*.tar.gz
+*.tar.gz.bak
+
+tf3_evaluation/algorithm/test
