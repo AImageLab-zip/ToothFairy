@@ -10,7 +10,7 @@ git clone https://github.com/AImageLab-zip/ToothFairy.git
 cd ToothFairy/ToothFairy3/Multi-Instance-Segmentation/algorithm
 ```
 
-All the code has been tested on both Linux (6.2.8-arch1-1) and Windows 11
+All the code has been tested on both Linux (6.2.8-arch1-1) and Windows 11.
 
 ## Testing Your Algorithm
 Inside the `process.py` file you have to
@@ -21,6 +21,6 @@ When you are ready, check that everything works properly by running `./test.sh`.
 
 
 ## Submit Your Algorithm
-Once you have checked that everything works properly using `test.sh`, you are ready to export your algorithm into a Docker container using `./export.sh` and ship it to Grand-Challenge from the [submission page](https://toothfairy3.grand-challenge.org/evaluation/debugging-phase/submissions/create/) of the challenge. Be carefull because you have a limited amount of submissions, evaluate you algorithm locally before submitting!
+Once you have checked that everything works properly using `test.sh`, you are ready to export your algorithm into a Docker container using `./export.sh` and ship it to Grand-Challenge from the [submission page](https://toothfairy3.grand-challenge.org/evaluation/debugging-phase/submissions/create/) of the challenge. Be careful because you have a limited number of submissions: evaluate your algorithm locally before submitting!
 
 
